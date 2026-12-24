@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the Facendia service",
+        "description": "Enter the address of the Facendia service (the add-on or your own server) and its token.",
+        "data": {
+          "url": "Service URL",
+          "token": "Token"
+        },
+        "data_description": {
+          "url": "For the add-on on this device usually http://127.0.0.1:8099.",
+          "token": "The token set in the add-on options."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Facendia token rejected",
+        "description": "The Facendia service no longer accepts the stored token. Enter the current token.",
+        "data": {
+          "token": "Token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No Facendia service answers at this address.",
+      "invalid_auth": "The service rejects this token.",
+      "invalid_url": "Enter an address like http://127.0.0.1:8099.",
+      "unknown": "Unexpected error. See the log for details."
+    },
+    "abort": {
+      "already_configured": "This Facendia service is already set up.",
+      "reauth_successful": "The token was updated.",
+      "single_instance_allowed": "Facendia is already set up. Only one service is supported."
+    }
+  }
+}

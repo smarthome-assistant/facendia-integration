@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mit dem Facendia-Dienst verbinden",
+        "description": "Adresse des Facendia-Dienstes (Add-on oder eigener Server) und dessen Token eintragen.",
+        "data": {
+          "url": "Adresse des Dienstes",
+          "token": "Token"
+        },
+        "data_description": {
+          "url": "Für das Add-on auf diesem Gerät in der Regel http://127.0.0.1:8099.",
+          "token": "Der Token aus den Optionen des Add-ons."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Facendia-Token abgelehnt",
+        "description": "Der Facendia-Dienst nimmt den gespeicherten Token nicht mehr an. Bitte den aktuellen Token eintragen.",
+        "data": {
+          "token": "Token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unter dieser Adresse antwortet kein Facendia-Dienst.",
+      "invalid_auth": "Der Dienst lehnt diesen Token ab.",
+      "invalid_url": "Bitte eine Adresse wie http://127.0.0.1:8099 eintragen.",
+      "unknown": "Unerwarteter Fehler. Einzelheiten stehen im Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieser Facendia-Dienst ist bereits eingerichtet.",
+      "reauth_successful": "Der Token wurde aktualisiert.",
+      "single_instance_allowed": "Facendia ist bereits eingerichtet. Es wird nur ein Dienst unterstützt."
+    }
+  }
+}

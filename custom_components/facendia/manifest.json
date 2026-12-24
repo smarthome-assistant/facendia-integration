@@ -1,0 +1,14 @@
+{
+  "domain": "facendia",
+  "name": "Facendia",
+  "codeowners": ["@smarthome-assistant"],
+  "config_flow": true,
+  "dependencies": ["http"],
+  "documentation": "https://github.com/smarthome-assistant/facendia-integration",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/smarthome-assistant/facendia-integration/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.4.1"
+}
