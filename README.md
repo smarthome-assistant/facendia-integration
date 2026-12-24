@@ -11,7 +11,7 @@ Home Assistant. Local polling only, no cloud.
 
 | Entity | Content |
 |---|---|
-| `todo.<list name>` | One to-do list per Facendia shopping list: add, check off, rename and delete items. The quantity is the first line of the description, e.g. `Menge: 2 l`. |
+| `todo.facendia_<list name>` | One to-do list per Facendia shopping list: add, check off, rename and delete items. The quantity is the first line of the description, e.g. `Menge: 2 l`. |
 | `todo.facendia_aufgaben` | Your tasks with due date and note. Checking off a repeating task creates the next one. |
 | `calendar.facendia_essensplan` | The meal plan as all-day events (read-only). |
 

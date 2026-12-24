@@ -61,7 +61,7 @@ with sync_playwright() as p:
     s.goto(H + "/"); s.wait_for_timeout(6000)
     s.evaluate("c => document.querySelector('home-assistant').hass.callWS({type:'lovelace/dashboards/create',url_path:'mein-haushalt',title:'Haushalt',mode:'storage',show_in_sidebar:true,require_admin:false,icon:'mdi:home'}).then(()=>document.querySelector('home-assistant').hass.callWS({type:'lovelace/config/save',url_path:'mein-haushalt',config:c}))",
                {"views": [{"title": "Haushalt", "type": "masonry", "cards": karten}]})
-    s.goto(H + "/mein-haushalt/0"); s.wait_for_timeout(6000); bild("4-dashboard")
+    s.set_viewport_size({"width": 1500, "height": 800}); s.goto(H + "/mein-haushalt/0"); s.wait_for_timeout(6000); bild("4-dashboard"); s.set_viewport_size({"width": 1100, "height": 760})
     s.goto(H + "/config/integrations/integration/facendia"); s.wait_for_timeout(5000); bild("5-integration")
     s.goto(H + "/todo?entity_id=" + listen[0]); s.wait_for_timeout(5000); bild("6-todo")
     s.goto(H + "/calendar"); s.wait_for_timeout(5000); bild("7-kalender")
