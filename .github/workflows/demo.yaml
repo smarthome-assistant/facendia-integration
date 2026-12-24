@@ -2,6 +2,10 @@
 name: Smoke test
 on:
   workflow_dispatch:
+    inputs:
+      ha_version:
+        description: Home Assistant image tag
+        default: stable
 permissions:
   contents: read
 jobs:
@@ -24,13 +28,15 @@ jobs:
           pip install -q "aiohttp>=3.9,<4" playwright
           playwright install --with-deps chromium
       - name: Dienst und Home Assistant starten
+        env:
+          HA_VERSION: ${{ inputs.ha_version }}
         run: |
           export FACENDIA_TOKEN=demo-token-nur-fuer-tests-0123456789abcdef FACENDIA_INGRESS_PORT=18100 FACENDIA_INGRESS_ALLOW=127.0.0.1 FACENDIA_HEALTH=1 FACENDIA_HEALTH_USERS=demo
           (cd addon/facendia && nohup python -m facendia_dienst --port 8099 --data-dir /tmp/daten > /tmp/dienst.log 2>&1 &)
           mkdir -p /tmp/ha/custom_components
           cp -r custom_components/facendia /tmp/ha/custom_components/
           printf 'default_config:\nhomeassistant:\n  time_zone: Europe/Berlin\n' > /tmp/ha/configuration.yaml
-          docker run -d --name ha --network host -e TZ=Europe/Berlin -v /tmp/ha:/config ghcr.io/home-assistant/home-assistant:stable
+          docker run -d --name ha --network host -e TZ=Europe/Berlin -v /tmp/ha:/config ghcr.io/home-assistant/home-assistant:${HA_VERSION}
           TZ=Europe/Berlin python demo/seed.py addon/facendia/facendia_dienst/web/catalog_de.json
           for i in $(seq 90); do curl -sf http://127.0.0.1:8123/manifest.json >/dev/null && break; sleep 2; done
       - name: Einrichten und Bilder machen
@@ -38,7 +44,7 @@ jobs:
       - if: always()
         run: docker logs ha 2>&1 | grep -i -E "facendia|error" | tail -40; tail -5 /tmp/dienst.log
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: bilder
           path: bilder

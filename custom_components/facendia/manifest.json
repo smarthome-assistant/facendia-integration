@@ -1,6 +1,7 @@
 {
   "domain": "facendia",
   "name": "Facendia",
+  "categories": ["productivity_information.shopping_groceries", "productivity_information.calendars_todos"],
   "codeowners": ["@smarthome-assistant"],
   "config_flow": true,
   "dependencies": ["http"],
@@ -10,5 +11,5 @@
   "issue_tracker": "https://github.com/smarthome-assistant/facendia-integration/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.4.1"
+  "version": "0.4.2"
 }

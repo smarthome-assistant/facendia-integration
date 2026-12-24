@@ -1,5 +1,5 @@
 {
   "name": "Facendia",
-  "homeassistant": "2025.1.0",
-  "render_readme": true
+  "country": ["AT", "CH", "DE"],
+  "homeassistant": "2026.3.0"
 }
