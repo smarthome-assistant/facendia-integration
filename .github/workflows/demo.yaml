@@ -25,7 +25,7 @@ jobs:
           playwright install --with-deps chromium
       - name: Dienst und Home Assistant starten
         run: |
-          export FACENDIA_TOKEN=demo-token-nur-fuer-tests-0123456789abcdef FACENDIA_INGRESS_PORT=18100 FACENDIA_INGRESS_ALLOW=127.0.0.1
+          export FACENDIA_TOKEN=demo-token-nur-fuer-tests-0123456789abcdef FACENDIA_INGRESS_PORT=18100 FACENDIA_INGRESS_ALLOW=127.0.0.1 FACENDIA_HEALTH=1 FACENDIA_HEALTH_USERS=demo
           (cd addon/facendia && nohup python -m facendia_dienst --port 8099 --data-dir /tmp/daten > /tmp/dienst.log 2>&1 &)
           mkdir -p /tmp/ha/custom_components
           cp -r custom_components/facendia /tmp/ha/custom_components/
