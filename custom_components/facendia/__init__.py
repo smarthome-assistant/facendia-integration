@@ -1,4 +1,4 @@
-"""Facendia-Integration: To-do-Entitäten je Einkaufsliste und Weiterleitung /api/facendia/…"""
+"""Facendia-Integration: To-do-Listen, Essensplan, Weiterleitung /api/facendia/… und Lesezugriff für KI-Assistenten."""
 
 from __future__ import annotations
 
@@ -7,12 +7,14 @@ from dataclasses import dataclass
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import llm
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import FacendiaClient
 from .const import CONF_TOKEN, CONF_URL, DOMAIN
 from .coordinator import FacendiaCoordinator
 from .http_view import FacendiaProxyView
+from .ki_api import FacendiaAPI
 
 PLATFORMS: list[Platform] = [Platform.CALENDAR, Platform.TODO]
 
@@ -45,6 +47,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: FacendiaConfigEntry) -> 
         hass.http.register_view(FacendiaProxyView(hass))
         hass.data[_VIEW_REGISTERED] = True
 
+    entry.async_on_unload(llm.async_register_api(hass, FacendiaAPI(hass, client)))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 

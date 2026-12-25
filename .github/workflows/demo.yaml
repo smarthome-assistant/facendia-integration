@@ -6,6 +6,9 @@ on:
       ha_version:
         description: Home Assistant image tag
         default: stable
+      addon_ref:
+        description: Branch or tag of the add-on repository
+        default: main
 permissions:
   contents: read
 jobs:
@@ -19,6 +22,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: smarthome-assistant/facendia-addon
+          ref: ${{ inputs.addon_ref }}
           path: addon
           persist-credentials: false
       - uses: actions/setup-python@v6
@@ -31,7 +35,7 @@ jobs:
         env:
           HA_VERSION: ${{ inputs.ha_version }}
         run: |
-          export FACENDIA_TOKEN=demo-token-nur-fuer-tests-0123456789abcdef FACENDIA_INGRESS_PORT=18100 FACENDIA_INGRESS_ALLOW=127.0.0.1 FACENDIA_HEALTH=1 FACENDIA_HEALTH_USERS=demo
+          export FACENDIA_TOKEN=demo-token-nur-fuer-tests-0123456789abcdef FACENDIA_INGRESS_PORT=18100 FACENDIA_INGRESS_ALLOW=127.0.0.1 FACENDIA_HEALTH=1 FACENDIA_HEALTH_USERS=demo FACENDIA_KI=1
           (cd addon/facendia && nohup python -m facendia_dienst --port 8099 --data-dir /tmp/daten > /tmp/dienst.log 2>&1 &)
           mkdir -p /tmp/ha/custom_components
           cp -r custom_components/facendia /tmp/ha/custom_components/

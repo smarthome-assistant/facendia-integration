@@ -15,6 +15,11 @@ Home Assistant. Local polling only, no cloud.
 | `todo.facendia_aufgaben` | Your tasks with due date and note. Checking off a repeating task creates the next one. |
 | `calendar.facendia_essensplan` | The meal plan as all-day events (read-only). |
 
+Optionally, an AI assistant you have set up in Home Assistant can read your Facendia records: select **Facendia** under
+*Control Home Assistant* in the settings of that assistant. Off by default; every user releases each kind of data in the
+add-on (⋮ → KI-Zugriff). The integration itself never calls an AI. Requires add-on 0.12.3 or later.
+[How to set it up (German)](https://reza-tain-smart-solutions.de/facendia/hilfe/ki-zugriff/)
+
 This makes the lists available on dashboards, in automations and for voice commands. Health data is never exposed as
 entities.
 
@@ -47,6 +52,11 @@ stays in the add-on.
 Die Integration zeigt deine Facendia-Einkaufslisten und Aufgaben als To-do-Listen und den Essensplan als Kalender in
 Home Assistant. Damit lassen sie sich auf Dashboards, in Automationen und per Sprache nutzen. Gesundheitsdaten gibt sie
 nie als Entitäten weiter.
+
+Auf Wunsch kann ein KI-Assistent, den du in Home Assistant eingerichtet hast, deine Aufzeichnungen lesen: in dessen
+Einstellungen bei *Home Assistant steuern* **Facendia** auswählen. Ab Werk aus; jeder Benutzer gibt jede Datenart im Add-on
+frei (⋮ → KI-Zugriff, Add-on ab 0.12.3). Die Integration ruft selbst keine KI auf.
+[Anleitung mit Bildern](https://reza-tain-smart-solutions.de/facendia/hilfe/ki-zugriff/)
 
 1. [Facendia-Add-on](https://github.com/smarthome-assistant/facendia-addon) installieren und in dessen Konfiguration
    einen **Token** eintragen (mindestens 32 zufällige Zeichen), Add-on neu starten.

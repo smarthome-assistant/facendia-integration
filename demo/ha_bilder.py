@@ -68,4 +68,31 @@ with sync_playwright() as p:
     # Rauchtest: Artikel in HA anlegen, muss im Dienst ankommen.
     ruf("/api/services/todo/add_item", {"entity_id": listen[0], "item": "Testartikel"}, A)
     q = urllib.request.Request("http://127.0.0.1:8099/api/v1/lists/l1/items", headers={"Authorization": "Bearer " + TOKEN})
-    assert any(x["name"] == "Testartikel" for x in json.load(urllib.request.urlopen(q))["items"]); print("Rauchtest bestanden")
+    assert any(x["name"] == "Testartikel" for x in json.load(urllib.request.urlopen(q))["items"]); print("Rauchtest Listen bestanden")
+    # Rauchtest: KI-Zugriff über den MCP-Server von Home Assistant, vor und nach der Freigabe.
+    f = ruf("/api/config/config_entries/flow", {"handler": "mcp_server"}, A)
+    # Ältere Versionen: Auswahl beim Einrichten und /api/mcp. Neuere: eigene Adresse je Schnittstelle.
+    alt = any(x["name"] == "llm_hass_api" for x in f.get("data_schema") or [])
+    adresse = "/api/mcp" if alt else "/api/mcp/facendia"
+    print("MCP-Server:", adresse, ruf("/api/config/config_entries/flow/" + f["flow_id"], {"llm_hass_api": ["facendia"]} if alt else {}, A).get("type"))
+    time.sleep(3)
+
+    def mcp(methode, werte=None):
+        k = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream", "Authorization": "Bearer " + A}
+        roh = json.dumps({"jsonrpc": "2.0", "id": 1, "method": methode, "params": werte or {}}).encode()
+        with urllib.request.urlopen(urllib.request.Request(H + adresse, data=roh, headers=k), timeout=60) as a:
+            return json.loads(a.read())["result"]
+
+    def lesen(art):
+        heute = time.strftime("%Y-%m-%d")
+        return json.dumps(mcp("tools/call", {"name": "facendia_lesen", "arguments": {"datenart": art, "von": heute, "bis": heute}}), ensure_ascii=False)
+
+    assert mcp("tools/list")["tools"] == []
+    urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:18100/ui/api/ki/access", method="PUT", data=json.dumps({"kinds": ["plan", "einkaeufe"]}).encode(),
+                           headers={"Content-Type": "application/json", "X-Remote-User-Name": "demo", "Sec-Fetch-Site": "same-origin"}))
+    assert [w["name"] for w in mcp("tools/list")["tools"]] == ["facendia_lesen"]
+    assert "Rote-Linsen-Suppe" in lesen("plan") and "Bananen (6)" in lesen("einkaeufe")
+    try: gesperrt = lesen("labor")
+    except Exception as e: gesperrt = str(e)
+    print("gesperrt:", gesperrt[:300]); assert "LDL" not in gesperrt and "## Laborwerte" not in gesperrt
+    print("Rauchtest bestanden")

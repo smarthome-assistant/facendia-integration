@@ -116,6 +116,32 @@ class FacendiaClient:
             first = end + timedelta(days=1)
         return entries
 
+    async def ki_info(self, user: str) -> dict[str, Any]:
+        """Anleitung und freigegebene Datenarten dieses Home-Assistant-Benutzers (KI-Zugriff)."""
+        return await self._ki("ki", user)
+
+    async def ki_data(self, user: str, kind: str, first: str, last: str) -> dict[str, Any]:
+        """Aufzeichnungen einer freigegebenen Datenart."""
+        return await self._ki("ki/data", user, {"kind": kind, "from": first, "to": last})
+
+    async def _ki(self, path: str, user: str, params: dict[str, str] | None = None) -> dict[str, Any]:
+        """Wie ``_request``, aber mit Benutzer und mit der verständlichen Meldung des Dienstes im Fehler."""
+        try:
+            async with self._session.get(
+                service_url(self._base_url, path),
+                params=params,
+                headers={**self._auth, HEADER_HA_USER: user},
+                timeout=self._timeout,
+            ) as response:
+                if response.status == 404:
+                    raise FacendiaNotFoundError("Der KI-Zugriff braucht das Facendia-Add-on ab Version 0.12.1.")
+                body = await response.json()
+                if response.status >= 400:
+                    raise FacendiaError(str(body.get("message") or f"Fehler {response.status}"))
+                return body
+        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as err:
+            raise FacendiaConnectionError("Das Facendia-Add-on ist nicht erreichbar.") from err
+
     async def forward(
         self,
         method: str,
